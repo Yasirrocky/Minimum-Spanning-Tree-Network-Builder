@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MST Network Builder - Interactive Graph Algorithm Game</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="title-wrapper">
+                <span class="title-icon">🌐</span>
+                <h1 class="main-title">MST NETWORK BUILDER</h1>
+            </div>
+            <p class="subtitle">Master Kruskal's Algorithm • Build Minimum Spanning Trees</p>
+            <div class="header-badges">
+                <span class="badge">🎮 Interactive Game</span>
+                <span class="badge">🧠 Algorithm Learning</span>
+                <span class="badge">📊 Real-time Validation</span>
+            </div>
+        </header>
+
+        <div class="game-wrapper">
+            <aside class="info-panel">
+                <div class="panel-section">
+                    <h2 class="panel-title">📋 Instructions</h2>
+                    <div class="instructions">
+                        <p><strong>Goal:</strong> Connect all 10 cities with minimum cost</p>
+                        <ul>
+                            <li>Click roads to select/deselect</li>
+                            <li>Build a fully connected network</li>
+                            <li>Avoid creating cycles</li>
+                            <li>Minimize total cost</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2 class="panel-title">📊 Your Network</h2>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Selected Roads:</span>
+                            <span class="stat-value" id="selected-count">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total Cost:</span>
+                            <span class="stat-value" id="total-cost">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Roads Needed:</span>
+                            <span class="stat-value" id="roads-needed">9</span>
+                        </div>
+                    </div>
+                    <div class="selected-edges-list" id="selected-edges-list">
+                        <p class="empty-message">No roads selected yet</p>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <button class="btn-check" id="check-btn">
+                        <span class="btn-icon">✓</span>
+                        Check Network
+                    </button>
+                    <button class="btn-reset" id="reset-btn">
+                        <span class="btn-icon">↻</span>
+                        Reset
+                    </button>
+                </div>
+            </aside>
+
+            <main class="game-board">
+                <div class="board-header">
+                    <h3 class="board-title">🗺️ Network Graph</h3>
+                    <div class="reload-hint">Reload page for new random graph</div>
+                </div>
+                <div class="board-container">
+                    <svg id="game-svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet">
+                        <defs>
+                            <linearGradient id="towerGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <g id="edges-layer"></g>
+                        <g id="nodes-layer"></g>
+                    </svg>
+                </div>
+            </main>
+
+            <aside class="results-panel">
+                <div class="panel-section">
+                    <h2 class="panel-title">🎯 Results</h2>
+                    <div id="results-container" class="results-container">
+                        <div class="waiting-message">
+                            <p>Build your network and click "Check Network"!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section legend-section">
+                    <h2 class="panel-title">🔑 Legend</h2>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-color city-color"></div>
+                            <span>Network Towers</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color available-edge"></div>
+                            <span>Available Road</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color selected-edge"></div>
+                            <span>Selected Road</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color optimal-edge"></div>
+                            <span>Optimal MST Road</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="footer">
+            <p>🚀 Learn algorithms interactively | Kruskal's Algorithm with Union-Find Data Structure</p>
+            <p class="footer-version">Version 2.0 | Educational Tool for Graph Theory</p>
+        </footer>
+    </div>
+
+    <script>
+        const NODES = {{ nodes | tojson }};
+        const EDGES = {{ edges | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
