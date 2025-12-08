@@ -244,7 +244,7 @@ This is an educational project. Suggestions and improvements are welcome!
 
 ---
 
-**Created:** November 2024  
+**Created:** June 2025  
 **Updated:** November 2025  
 **Version:** 2.0  
 **Purpose:** Educational Tool for Algorithm Learning with Enhanced UI
